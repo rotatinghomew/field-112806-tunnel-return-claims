@@ -1,0 +1,78 @@
+{
+  "sites": {
+    "fields": [
+      "id",
+      "tenant",
+      "net",
+      "tunnels"
+    ],
+    "references": []
+  },
+  "pool": {
+    "fields": [
+      "id",
+      "address"
+    ],
+    "references": []
+  },
+  "requests": {
+    "fields": [
+      "id",
+      "at",
+      "site",
+      "tunnel",
+      "host",
+      "port",
+      "until"
+    ],
+    "references": [
+      [
+        "site",
+        "sites",
+        false
+      ]
+    ]
+  },
+  "receipts": {
+    "fields": [
+      "id",
+      "at",
+      "tunnel",
+      "request",
+      "slot",
+      "side",
+      "state"
+    ],
+    "references": [
+      [
+        "request",
+        "requests",
+        false
+      ],
+      [
+        "slot",
+        "pool",
+        false
+      ]
+    ]
+  },
+  "traffic": {
+    "fields": [
+      "id",
+      "at",
+      "flow",
+      "tunnel",
+      "slot",
+      "source",
+      "destination",
+      "kind"
+    ],
+    "references": [
+      [
+        "slot",
+        "pool",
+        false
+      ]
+    ]
+  }
+}

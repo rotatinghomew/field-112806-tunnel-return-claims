@@ -1,0 +1,3 @@
+{"id":"s1","tenant":"coast","net":"192.0.2.0/26","tunnels":["t1","t2"]}
+{"id":"s2","tenant":"hill","net":"192.0.2.0/26","tunnels":["t3"]}
+{"id":"s3","tenant":"farm","net":"192.0.2.64/26","tunnels":["t4"]}

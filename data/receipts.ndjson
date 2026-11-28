@@ -1,0 +1,8 @@
+{"id":"e1","at":2,"tunnel":"t1","request":"r1","slot":"slot-a","side":"egress","state":"applied"}
+{"id":"e2","at":3,"tunnel":"t1","request":"r1","slot":"slot-a","side":"ingress","state":"applied"}
+{"id":"e3","at":3,"tunnel":"t3","request":"r2","slot":"slot-b","side":"egress","state":"applied"}
+{"id":"e4","at":4,"tunnel":"t3","request":"r2","slot":"slot-b","side":"ingress","state":"applied"}
+{"id":"e5","at":16,"tunnel":"t2","request":"r3","slot":"slot-a","side":"egress","state":"applied"}
+{"id":"e6","at":20,"tunnel":"t2","request":"r3","slot":"slot-a","side":"ingress","state":"applied"}
+{"id":"e7","at":23,"tunnel":"t1","request":"r1","slot":"slot-a","side":"ingress","state":"draining"}
+{"id":"e8","at":35,"tunnel":"t1","request":"r1","slot":"slot-a","side":"ingress","state":"released"}

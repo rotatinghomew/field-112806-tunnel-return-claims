@@ -1,0 +1,5 @@
+{"id":"f1","at":6,"flow":"flow-a","tunnel":"t1","slot":"slot-a","source":"198.51.100.4:3210","destination":"192.0.2.21:9443","kind":"begin"}
+{"id":"f2","at":17,"flow":"flow-a","tunnel":"t2","slot":"slot-a","source":"192.0.2.21:9443","destination":"198.51.100.4:3210","kind":"return"}
+{"id":"f3","at":21,"flow":"flow-a","tunnel":"t2","slot":"slot-a","source":"192.0.2.21:9443","destination":"198.51.100.4:3210","kind":"return"}
+{"id":"f4","at":22,"flow":"flow-a","tunnel":"t3","slot":"slot-a","source":"192.0.2.21:9443","destination":"198.51.100.4:3210","kind":"return"}
+{"id":"f5","at":30,"flow":"flow-b","tunnel":"t3","slot":"slot-b","source":"198.51.100.5:3210","destination":"192.0.2.21:9443","kind":"begin"}
