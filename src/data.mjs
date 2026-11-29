@@ -2,13 +2,20 @@ import { readdir, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const directory = new URL('../data/', import.meta.url);
+const defaultDirectory = new URL('../data/', import.meta.url);
 
-export async function readFeed(name) {
+function asDirectory(dir) {
+  if (dir == null) return defaultDirectory;
+  const url = pathToFileURL(resolve(String(dir)));
+  if (!url.pathname.endsWith('/')) url.pathname += '/';
+  return url;
+}
+
+export async function readFeed(name, dir) {
   if (!/^[a-z][a-zA-Z0-9]*$/.test(name)) {
     throw new TypeError('资料名含无效字符');
   }
-  const path = new URL(name + '.ndjson', directory);
+  const path = new URL(name + '.ndjson', asDirectory(dir));
   const lines = (await readFile(path, 'utf8')).trimEnd().split('\n');
   return lines.filter(Boolean).map((line, index) => {
     try {
@@ -19,8 +26,8 @@ export async function readFeed(name) {
   });
 }
 
-export async function listFeeds() {
-  return (await readdir(directory))
+export async function listFeeds(dir) {
+  return (await readdir(asDirectory(dir)))
     .filter(name => name.endsWith('.ndjson'))
     .map(name => name.slice(0, -7))
     .sort();
